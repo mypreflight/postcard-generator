@@ -247,12 +247,11 @@ reaches OpenAI, so a bad argument costs nothing.
 
 This project uses [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
-```shell
-npm version 2.1.0 --no-git-tag-version
-```
-
-`integrity` fails the build if the manifest and the lock file disagree, and the version it agrees on is the one the
-release workflow tags.
+The version lives in `package.json`, and pull requests set it. Title every PR as a
+[Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/): `feat: …` raises the minor version, a `!` before
+the colon (`feat!: …`) the major version, and every other type (`fix`, `chore`, `docs`, …) the patch version. The
+`version` check commits the new version to the PR branch. `integrity` fails the build if the manifest and the lock file
+disagree, and the release workflow tags the version when `main` moves.
 
 This project has configured continuous integration and continuous deployment pipelines. It uses GitHub Actions to
 automatically build, test and deploy the function to AWS Lambda. You can find the configuration in `.github/workflows`
