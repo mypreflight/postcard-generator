@@ -18,7 +18,7 @@ services:
       timeout: 500ms
 
   openai-mock:
-    image: mockserver/mockserver:mockserver-5.15.0@sha256:0f9ef78c94894ac3e70135d156193b25e23872575d58e2228344964273b4af6b
+    image: mockserver/mockserver:mockserver-9.4.1@sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2
     ports:
       - '1180:1080'
     volumes:
